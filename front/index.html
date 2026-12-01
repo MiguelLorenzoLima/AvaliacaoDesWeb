@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos</title>
+    <link rel="stylesheet" href="styles/estilo.css">
+</head>
+<body>
+    <main>
+        <section class="card largo" id="telaPainel">
+            <header class="topo">
+                <div>
+                    <h1>Olá, Usuário!</h1>
+                    <p>Gerencie os Produtos cadastrados.</p>
+                </div>
+            </header>
+
+            <div class="caixa">
+                <h2 id="tituloForm">Gerenciar produtos</h2>
+                <form id="produtoForm">
+                    <input type="hidden" id="editId">
+                    <div class="fields">
+                        <label class="field">
+                            <span>Produto</span>
+                            <input type="text" id="campoProduto" required autocomplete="off">
+                        </label>
+                        <label class="field">
+                            <span>Tipo de movimentação</span>
+                            <input type="text" id="campoTipoMovimentacao" required autocomplete="off">
+                        </label>
+                        <label class="field">
+                            <span>Quantidade</span>
+                            <input type="number" id="campoQuantidade" min="0" required>
+                        </label>
+                        <label class="field">
+                            <span>Responsável</span>
+                            <input type="text" id="campoResponsavel" required autocomplete="off">
+                        </label>
+                    </div>
+                    <div class="action">
+                        <button class="primary" id="botaoSalvar" type="submit">Cadastrar Entrada/Saida</button>
+                        <button class="secondary" type="button" onclick="limparFormulario()">Limpar</button>
+                    </div>
+                </form>
+            </div>
+
+            <p class="feedback" id="mensagemPainel"></p>
+
+            <h2>Lista de Produtos</h2>
+            <ul id="listaProdutos"></ul>
+        </section>
+    </main>
+    <script src="scripts/index.js"></script>
+</body>
+</html>

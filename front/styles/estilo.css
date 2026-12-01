@@ -1,0 +1,221 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    min-height: 100vh;
+    color: #2d3436;
+}
+
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    width: 100%;
+    max-width: 400px;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.largo {
+    max-width: 700px;
+}
+
+.escondido {
+    display: none;
+}
+
+h1 {
+    font-size: 26px;
+    margin-bottom: 4px;
+}
+
+h2 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+header p {
+    color: #636e72;
+    margin-bottom: 20px;
+}
+
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+/* abas Entrar / Cadastrar */
+.abas {
+    display: flex;
+    background: #f1f2f6;
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 20px;
+}
+
+.aba {
+    flex: 1;
+    background: transparent;
+    color: #636e72;
+}
+
+.aba.ativa {
+    background: white;
+    color: #6c5ce7;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* campos */
+.fields {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.fields .field {
+    flex: 1;
+    min-width: 150px;
+}
+
+.field {
+    display: block;
+    margin-bottom: 14px;
+}
+
+.field span {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #636e72;
+}
+
+input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #dfe6e9;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #6c5ce7;
+}
+
+/* botões */
+button {
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.primary {
+    background: #6c5ce7;
+    color: white;
+}
+
+#formEntrar .primary,
+#formCadastrar .primary {
+    width: 100%;
+    padding: 12px;
+}
+
+.secondary {
+    background: #dfe6e9;
+    color: #2d3436;
+}
+
+.danger {
+    background: #ff7675;
+    color: white;
+}
+
+.action {
+    display: flex;
+    gap: 8px;
+}
+
+/* caixa de edição */
+.caixa {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+
+/* mensagens */
+.feedback {
+    margin: 12px 0;
+    font-size: 14px;
+    text-align: center;
+}
+
+.sucesso {
+    color: #00b894;
+}
+
+.erro {
+    color: #d63031;
+}
+
+/* lista */
+ul {
+    list-style: none;
+}
+
+li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid #dfe6e9;
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #6c5ce7;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.info {
+    flex: 1;
+}
+
+.info small {
+    display: block;
+    color: #636e72;
+}
+
+.vazio {
+    justify-content: center;
+    color: #636e72;
+}
