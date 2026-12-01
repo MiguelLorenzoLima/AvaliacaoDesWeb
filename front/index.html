@@ -17,7 +17,7 @@
             </header>
 
             <div class="caixa">
-                <h2 id="tituloForm">Gerenciar produtos</h2>
+                <h2 id="tituloForm">Registrar movimentação</h2>
                 <form id="produtoForm">
                     <input type="hidden" id="editId">
                     <div class="fields">
@@ -27,11 +27,14 @@
                         </label>
                         <label class="field">
                             <span>Tipo de movimentação</span>
-                            <input type="text" id="campoTipoMovimentacao" required autocomplete="off">
+                            <select id="campoTipoMovimentacao" required>
+                                <option value="entrada">Entrada</option>
+                                <option value="saida">Saída</option>
+                            </select>
                         </label>
                         <label class="field">
                             <span>Quantidade</span>
-                            <input type="number" id="campoQuantidade" min="0" required>
+                            <input type="number" id="campoQuantidade" min="1" required>
                         </label>
                         <label class="field">
                             <span>Responsável</span>
@@ -39,7 +42,7 @@
                         </label>
                     </div>
                     <div class="action">
-                        <button class="primary" id="botaoSalvar" type="submit">Cadastrar Entrada/Saida</button>
+                        <button class="primary" id="botaoSalvar" type="submit">Registrar movimentação</button>
                         <button class="secondary" type="button" onclick="limparFormulario()">Limpar</button>
                     </div>
                 </form>

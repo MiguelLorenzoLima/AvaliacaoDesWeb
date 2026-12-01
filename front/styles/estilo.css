@@ -103,7 +103,8 @@ header p {
     color: #636e72;
 }
 
-input {
+input,
+select {
     width: 100%;
     padding: 10px 12px;
     border: 2px solid #dfe6e9;
@@ -112,7 +113,8 @@ input {
     outline: none;
 }
 
-input:focus {
+input:focus,
+select:focus {
     border-color: #6c5ce7;
 }
 

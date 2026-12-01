@@ -9,17 +9,58 @@ app.use(cors())
 
 let proximoId = 1
 
+function normalizarTipoMovimentacao(tipoMovimentacao) {
+    if (typeof tipoMovimentacao !== 'string') return ''
+    return tipoMovimentacao.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+}
+
 // CADASTRO (C)
 app.post('/api/v1/produto', (req, res) => {
     const { produto, tipoMovimentacao, quantidade, responsavel } = req.body
+    const tipo = normalizarTipoMovimentacao(tipoMovimentacao)
 
-    if ([produto, tipoMovimentacao, quantidade, responsavel].some(valor =>
-        valor === undefined || valor === null || String(valor).trim() === ''
-    )) {
+    if (typeof produto !== 'string' || produto.trim() === '' ||
+        typeof responsavel !== 'string' || responsavel.trim() === '' ||
+        tipoMovimentacao === undefined || tipoMovimentacao === null ||
+        quantidade === undefined || quantidade === null) {
         return res.status(400).send({ message: 'Preencha todos os campos.' })
     }
 
-    db.push({ id: proximoId, produto, tipoMovimentacao, quantidade, responsavel })
+    if (!['entrada', 'saida'].includes(tipo)) {
+        return res.status(400).send({ message: 'Selecione Entrada ou Saída.' })
+    }
+
+    if (typeof quantidade !== 'number' || !Number.isFinite(quantidade) || quantidade <= 0) {
+        return res.status(400).send({ message: 'A quantidade deve ser maior que zero.' })
+    }
+
+    const produtoExistente = db.find(item =>
+        item.produto.trim().toLocaleLowerCase() === produto.trim().toLocaleLowerCase()
+    )
+
+    if (tipo === 'saida') {
+        if (!produtoExistente) {
+            return res.status(404).send({ message: 'Produto não encontrado para saída.' })
+        }
+
+        if (produtoExistente.quantidade < quantidade) {
+            return res.status(400).send({ message: 'Saldo insuficiente para realizar a saída.' })
+        }
+
+        produtoExistente.quantidade -= quantidade
+        produtoExistente.tipoMovimentacao = tipo
+        produtoExistente.responsavel = responsavel
+        return res.send({ message: 'Saída registrada com sucesso!' })
+    }
+
+    if (produtoExistente) {
+        produtoExistente.quantidade += quantidade
+        produtoExistente.tipoMovimentacao = tipo
+        produtoExistente.responsavel = responsavel
+        return res.send({ message: 'Entrada registrada e saldo atualizado com sucesso!' })
+    }
+
+    db.push({ id: proximoId, produto: produto.trim(), tipoMovimentacao: tipo, quantidade, responsavel })
     proximoId++
 
     res.send({ message: 'Produto cadastrado com sucesso!' })
@@ -47,8 +88,12 @@ app.put('/api/v1/produto/:id', (req, res) => {
         return res.status(400).send({ message: 'Insira algum dado para modificar!' });
     }
 
+    if (tipoMovimentacao !== undefined && !['entrada', 'saida'].includes(normalizarTipoMovimentacao(tipoMovimentacao))) {
+        return res.status(400).send({ message: 'Selecione Entrada ou Saída.' });
+    }
+
     if (produto !== undefined) produtoLista.produto = produto;
-    if (tipoMovimentacao !== undefined) produtoLista.tipoMovimentacao = tipoMovimentacao;
+    if (tipoMovimentacao !== undefined) produtoLista.tipoMovimentacao = normalizarTipoMovimentacao(tipoMovimentacao);
     if (quantidade !== undefined) produtoLista.quantidade = quantidade;
     if (responsavel !== undefined) produtoLista.responsavel = responsavel;
 

@@ -78,7 +78,8 @@ async function buscarTodos() {
             avatar.textContent = produto.produto.charAt(0).toUpperCase()
             info.className = 'info'
             nome.textContent = produto.produto
-            detalhes.textContent = `${produto.tipoMovimentacao} | Quantidade: ${produto.quantidade} | Responsável: ${produto.responsavel}`
+            const tipoMovimentacao = produto.tipoMovimentacao === 'saida' ? 'Saída' : 'Entrada'
+            detalhes.textContent = `${tipoMovimentacao} | Quantidade: ${produto.quantidade} | Responsável: ${produto.responsavel}`
             botaoEditar.className = 'secondary'
             botaoEditar.type = 'button'
             botaoEditar.textContent = 'Editar'
@@ -120,8 +121,8 @@ function editar(produto) {
 function limparFormulario() {
     document.getElementById('produtoForm').reset()
     document.getElementById('editId').value = ''
-    document.getElementById('tituloForm').textContent = 'Gerenciar produtos '
-    document.getElementById('botaoSalvar').textContent = 'Gerenciar produtos Entrada/Saida'
+    document.getElementById('tituloForm').textContent = 'Registrar movimentação'
+    document.getElementById('botaoSalvar').textContent = 'Registrar movimentação'
     const mensagem = document.getElementById('mensagemPainel')
     mensagem.textContent = ''
     mensagem.className = 'feedback'
